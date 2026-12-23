@@ -1,0 +1,19 @@
+# Исходные несжатые фото портфолио
+_originals/
+assets/img/portfolio/_originals/
+
+# Локальный предпросмотр и рабочие логи/документация
+preview.html
+log*.md
+DESIGN.md
+
+# Временные, системные файлы и секреты
+*.tmp
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.trashed-*
+.env*
+*token*
+!css/tokens.css

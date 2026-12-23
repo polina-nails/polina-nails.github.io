@@ -1,0 +1,90 @@
+:root {
+  /* Brand & Action Colors (matched to original master cards) */
+  --color-primary: #623930;
+  --color-primary-hover: #4b251e;
+  --color-primary-active: #3c1c16;
+  --color-on-primary: #f7eae5;
+
+  /* Canvas & Translucent Surfaces over Silk Background */
+  --color-canvas: #e6cec4;
+  --color-surface-card: rgba(247, 234, 229, 0.90);
+  --color-surface-card-fallback: #f5e6e0;
+  --color-surface-bar: rgba(234, 211, 202, 0.94);
+  --color-surface-bar-fallback: #ead3ca;
+  --color-surface-contact: rgba(247, 234, 229, 0.86);
+  --color-surface-placeholder: #e4c8be;
+
+  /* Blush & Rose Accents */
+  --color-blush-pill: #e0b6b0;
+  --color-blush-soft: rgba(241, 205, 205, 0.78);
+  --color-blush-banner: #e4b5b5;
+
+  /* Portfolio Placeholder Gradient */
+  --bg-placeholder: linear-gradient(
+    145deg,
+    rgba(235, 207, 198, 0.92),
+    rgba(224, 182, 176, 0.90)
+  );
+  --border-placeholder: rgba(181, 142, 116, 0.45);
+
+  /* Borders, Dividers & Leader Lines */
+  --color-divider: #b58e74;
+  --color-border-card: rgba(181, 142, 116, 0.42);
+  --color-border-bar: rgba(181, 142, 116, 0.40);
+  --color-leader: rgba(155, 114, 102, 0.35);
+
+  /* Text Hierarchy */
+  --color-ink: #4b251e;
+  --color-body: #573028;
+  --color-muted: #764f46;
+
+  /* Overlays & Warm Shadows */
+  --color-scrim: rgba(45, 22, 18, 0.90);
+  --shadow-card: 0 8px 24px rgba(75, 37, 30, 0.08);
+  --shadow-soft: 0 4px 16px rgba(75, 37, 30, 0.06);
+
+  /* Typography */
+  --font-script: 'Great Vibes', 'Marck Script', 'Apple Chancery', cursive;
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Type Scale */
+  --text-script-hero: clamp(2.65rem, 11vw, 3.75rem);
+  --text-script-section: clamp(2.25rem, 7vw, 2.75rem);
+  --text-display-lg: clamp(1.85rem, 5vw, 2.25rem);
+  --text-display-md: clamp(1.45rem, 4vw, 1.75rem);
+  --text-caps: 0.75rem;
+  --text-title-md: 1rem;
+  --text-body-md: 0.9375rem;
+  --text-body-sm: 0.875rem;
+  --text-price: 1rem;
+  --text-button: 0.9375rem;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 20px;
+  --radius-xxl: 24px;
+  --radius-pill: 999px;
+
+  /* Spacing Scale (4px base) */
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-base: 16px;
+  --space-md: 20px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+  --space-section: 56px;
+
+  /* Layout */
+  --container-max: 760px;
+  --touch-target: 48px;
+
+  /* Transitions */
+  --ease-tactile: 0.18s ease;
+  --ease-surface: 0.2s ease;
+  --ease-reveal: 0.3s ease-in;
+}

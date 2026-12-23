@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Уютный маникюр и педикюр. Условия приёма, примеры работ и прайс-лист."
+    />
+    <meta name="theme-color" content="#E6CEC4" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://polina-nails.github.io/" />
+    <meta property="og:title" content="Шейн Полина — Маникюр и педикюр" />
+    <meta
+      property="og:description"
+      content="Уютный маникюр и педикюр. Условия приёма, примеры работ и прайс-лист."
+    />
+    <meta
+      property="og:image"
+      content="https://polina-nails.github.io/assets/img/og-preview.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <title>Шейн Полина — Маникюр и педикюр</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+
+    <!-- Google Fonts with Cyrillic support + graceful offline fallbacks -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap"
+    />
+
+    <!-- Strictly relative paths for local file:// and GitHub Pages -->
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand tactile" href="#top" id="brand-name">Шейн Полина</a>
+        <nav class="site-nav" aria-label="Разделы сайта">
+          <ul class="site-nav__list">
+            <li>
+              <a class="site-nav__link tactile" href="#important">Важно</a>
+            </li>
+            <li>
+              <a class="site-nav__link tactile" href="#portfolio">Портфолио</a>
+            </li>
+            <li>
+              <a class="site-nav__link tactile" href="#price">Прайс</a>
+            </li>
+            <li>
+              <a class="site-nav__link tactile" href="#contacts">Контакты</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero Section -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="container hero__content">
+          <p class="hero__greeting" id="hero-greeting">Здравствуйте!</p>
+          <h1 class="hero__title" id="hero-title">Красота в деталях</h1>
+          <p class="hero__subtitle" id="hero-subtitle">МАНИКЮР • ПЕДИКЮР</p>
+
+          <div class="flourish hero__flourish" aria-hidden="true">
+            <span class="flourish__line"></span>
+            <svg
+              class="flourish__icon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M12 19.5s-7-4.4-7-9.2a4.1 4.1 0 0 1 7-2.8 4.1 4.1 0 0 1 7 2.8c0 4.8-7 9.2-7 9.2Z"
+              />
+            </svg>
+            <span class="flourish__line"></span>
+          </div>
+
+          <a class="btn-secondary tactile" href="#price" id="hero-cta">
+            <span id="hero-cta-label">Смотреть прайс</span>
+            <svg
+              class="btn-secondary__icon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14" />
+              <path d="m7 14 5 5 5-5" />
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- Important Before Meeting Section -->
+      <section
+        class="section"
+        id="important"
+        aria-labelledby="important-heading"
+      >
+        <div class="container">
+          <div class="section__header">
+            <h2 class="section__title-display" id="important-heading">
+              Важно перед встречей
+            </h2>
+            <div class="flourish flourish--compact" aria-hidden="true">
+              <span class="flourish__line"></span>
+              <svg
+                class="flourish__icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M12 19.5s-7-4.4-7-9.2a4.1 4.1 0 0 1 7-2.8 4.1 4.1 0 0 1 7 2.8c0 4.8-7 9.2-7 9.2Z"
+                />
+              </svg>
+              <span class="flourish__line"></span>
+            </div>
+          </div>
+
+          <div class="info-list" id="info-list"></div>
+        </div>
+      </section>
+
+      <!-- Portfolio Section (Compact view, NO filters, NO sorting) -->
+      <section
+        class="section"
+        id="portfolio"
+        aria-labelledby="portfolio-heading"
+      >
+        <div class="container">
+          <div class="section__header">
+            <h2 class="section__title-script" id="portfolio-heading">Портфолио</h2>
+            <div class="flourish flourish--compact" aria-hidden="true">
+              <span class="flourish__line"></span>
+              <svg
+                class="flourish__icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M12 19.5s-7-4.4-7-9.2a4.1 4.1 0 0 1 7-2.8 4.1 4.1 0 0 1 7 2.8c0 4.8-7 9.2-7 9.2Z"
+                />
+              </svg>
+              <span class="flourish__line"></span>
+            </div>
+          </div>
+
+          <div class="portfolio-grid" id="portfolio-grid"></div>
+          <div class="portfolio-actions" id="portfolio-actions" hidden></div>
+        </div>
+      </section>
+
+      <!-- Price List Section -->
+      <section class="section price-section" id="price" aria-labelledby="price-heading">
+        <div class="container">
+          <div class="section__header">
+            <h2 class="section__title-script" id="price-heading">Прайс-лист</h2>
+            <div class="flourish flourish--compact" aria-hidden="true">
+              <span class="flourish__line"></span>
+              <svg
+                class="flourish__icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M12 19.5s-7-4.4-7-9.2a4.1 4.1 0 0 1 7-2.8 4.1 4.1 0 0 1 7 2.8c0 4.8-7 9.2-7 9.2Z"
+                />
+              </svg>
+              <span class="flourish__line"></span>
+            </div>
+          </div>
+
+          <div class="price-grid" id="price-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer & Contacts (NO sticky bottom bar) -->
+    <footer class="site-footer" id="contacts">
+      <div class="container site-footer__inner">
+        <p class="site-footer__closing" id="footer-closing">
+          Если вас всё устраивает, подберём для вас удобное время. Спасибо за
+          понимание и доверие!
+        </p>
+        <p class="site-footer__welcome" id="footer-welcome">
+          Буду рада видеть вас на процедуре!
+        </p>
+
+        <div class="flourish flourish--compact" aria-hidden="true">
+          <span class="flourish__line"></span>
+          <svg
+            class="flourish__icon"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M12 19.5s-7-4.4-7-9.2a4.1 4.1 0 0 1 7-2.8 4.1 4.1 0 0 1 7 2.8c0 4.8-7 9.2-7 9.2Z"
+            />
+          </svg>
+          <span class="flourish__line"></span>
+        </div>
+
+        <div class="contacts">
+          <a
+            class="contact-item tactile"
+            id="contact-vk"
+            href="https://vk.ru/id171507332"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg
+              class="contact-item__icon contact-item__icon--vk"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <rect width="24" height="24" rx="6" fill="#623930" />
+              <path
+                fill="#F7EAE5"
+                d="M12.68 16.2c-4.35 0-6.83-2.98-6.93-7.94h2.18c.07 3.64 1.68 5.18 2.95 5.5V8.26h2.06v3.14c1.25-.14 2.57-1.57 3.01-3.14h2.06c-.34 1.94-1.77 3.37-2.79 3.97 1.02.48 2.64 1.72 3.26 3.97h-2.27c-.49-1.52-1.71-2.69-3.26-2.85v2.85h-.26Z"
+              />
+            </svg>
+            <span id="contact-vk-label">Шейн Полина</span>
+          </a>
+
+          <div class="contact-group">
+            <a
+              class="contact-item tactile"
+              id="contact-phone"
+              href="tel:+79028926396"
+            >
+              <svg
+                class="contact-item__icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"
+                />
+              </svg>
+              <span id="contact-phone-label">8 (902) 892-63-96</span>
+            </a>
+
+            <button
+              class="copy-btn tactile"
+              id="copy-phone-btn"
+              type="button"
+              aria-label="Скопировать номер телефона"
+              title="Скопировать номер"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="9" y="9" width="11" height="11" rx="2" />
+                <path
+                  d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p
+          class="copy-status"
+          id="copy-status"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <p class="site-footer__meta" id="footer-meta">
+          © 2026 Шейн Полина · Маникюр и педикюр
+        </p>
+      </div>
+    </footer>
+
+    <!-- Lightbox Modal (for future real portfolio photos) -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Просмотр фотографии"
+      aria-hidden="true"
+    >
+      <button
+        class="lightbox__close tactile"
+        id="lightbox-close"
+        type="button"
+        aria-label="Закрыть просмотр"
+      >
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+
+      <div class="lightbox__stage" id="lightbox-stage">
+        <button
+          class="lightbox__nav lightbox__nav--prev"
+          id="lightbox-prev"
+          type="button"
+          aria-label="Предыдущее фото"
+          hidden
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+
+        <img class="lightbox__image" id="lightbox-image" src="" alt="" />
+
+        <button
+          class="lightbox__nav lightbox__nav--next"
+          id="lightbox-next"
+          type="button"
+          aria-label="Следующее фото"
+          hidden
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="lightbox__footer">
+        <p class="lightbox__counter" id="lightbox-counter"></p>
+      </div>
+    </div>
+
+    <script src="./js/data.js"></script>
+    <script src="./js/app.js"></script>
+  </body>
+</html>

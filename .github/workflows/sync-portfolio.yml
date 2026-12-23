@@ -1,0 +1,170 @@
+name: Sync Portfolio
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'assets/img/portfolio/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow
+        run: pip install --quiet pillow
+
+      - name: Convert new photos to WebP and update js/data.js
+        run: |
+          python3 - <<'EOF'
+          import json
+          import re
+          from pathlib import Path
+          from PIL import Image, ImageOps
+
+          portfolio_dir = Path("assets/img/portfolio")
+          data_js = Path("js/data.js")
+          supported_raw = {".jpg", ".jpeg", ".png"}
+
+          # 1. Конвертируем новые JPG/JPEG/PNG в WebP и удаляем исходники
+          for p in sorted(portfolio_dir.iterdir()):
+              if not p.is_file():
+                  continue
+              if p.suffix.lower() in supported_raw:
+                  target = p.with_suffix(".webp")
+                  counter = 1
+                  while target.exists():
+                      target = portfolio_dir / f"{p.stem}-{counter}.webp"
+                      counter += 1
+                  with Image.open(p) as img:
+                      img = ImageOps.exif_transpose(img)
+                      if img.mode in ("RGBA", "LA") or (
+                          img.mode == "P" and "transparency" in img.info
+                      ):
+                          img = img.convert("RGBA")
+                      elif img.mode != "RGB":
+                          img = img.convert("RGB")
+                      img.thumbnail((900, 1600), Image.Resampling.LANCZOS)
+                      img.save(target, format="WEBP", quality=84, method=6)
+                  p.unlink()
+
+          # 2. Естественная сортировка всех .webp (учитывает числа в именах файлов)
+          def nat_key(path: Path):
+              return [
+                  int(t) if t.isdigit() else t.lower()
+                  for t in re.split(r"(\d+)", path.name)
+              ]
+
+          webp_files = sorted(
+              [
+                  p for p in portfolio_dir.iterdir()
+                  if p.is_file() and p.suffix.lower() == ".webp"
+              ],
+              key=nat_key,
+          )
+
+          # 3. Поиск границ массива portfolio: [...] с учётом кавычек и вложенности
+          def find_array_end(text: str, start_bracket: int) -> int:
+              depth = 0
+              in_str = None
+              i = start_bracket
+              while i < len(text):
+                  ch = text[i]
+                  if in_str:
+                      if ch == "\\":
+                          i += 2
+                          continue
+                      if ch == in_str:
+                          in_str = None
+                  else:
+                      if ch in ('"', "'"):
+                          in_str = ch
+                      elif ch == "[":
+                          depth += 1
+                      elif ch == "]":
+                          depth -= 1
+                          if depth == 0:
+                              return i
+                  i += 1
+              raise SystemExit("Не найдена закрывающая скобка ']' у массива portfolio.")
+
+          def parse_js_string(block: str, field: str):
+              m = re.search(
+                  rf'\b{field}\s*:\s*("((?:\\.|[^"\\])*)"|\'((?:\\.|[^\'\\])*)\')',
+                  block,
+              )
+              if not m:
+                  return None
+              if m.group(2) is not None:
+                  return json.loads(f'"{m.group(2)}"')
+              raw = m.group(3).replace("\\'", "'").replace('"', '\\"')
+              return json.loads(f'"{raw}"')
+
+          text = data_js.read_text(encoding="utf-8")
+          m = re.search(r'^\s*"?portfolio"?\s*:\s*\[', text, re.MULTILINE)
+          if not m:
+              raise SystemExit("Не найден массив portfolio: [...] в js/data.js.")
+
+          arr_start = m.end() - 1
+          arr_end = find_array_end(text, arr_start)
+          old_body = text[arr_start + 1 : arr_end]
+
+          existing = {}
+          for obj_body in re.findall(r"\{([^{}]*)\}", old_body):
+              src = parse_js_string(obj_body, "src")
+              if src:
+                  alt_val = parse_js_string(obj_body, "alt")
+                  caption_val = parse_js_string(obj_body, "caption")
+                  existing[src] = {
+                      "alt": alt_val if alt_val is not None else "Работа мастера маникюра",
+                      "caption": caption_val if caption_val is not None else "",
+                  }
+
+          if not webp_files:
+              new_array = "[]"
+          else:
+              entries = []
+              for p in webp_files:
+                  src = f"./assets/img/portfolio/{p.name}"
+                  meta = existing.get(
+                      src,
+                      {"alt": "Работа мастера маникюра", "caption": ""},
+                  )
+                  entries.append(
+                      "    {\n"
+                      f"      src: {json.dumps(src, ensure_ascii=False)},\n"
+                      f"      alt: {json.dumps(meta['alt'], ensure_ascii=False)},\n"
+                      f"      caption: {json.dumps(meta['caption'], ensure_ascii=False)}\n"
+                      "    }"
+                  )
+              new_array = "[\n" + ",\n".join(entries) + "\n  ]"
+
+          new_text = text[:arr_start] + new_array + text[arr_end + 1 :]
+          if new_text != text:
+              data_js.write_text(new_text, encoding="utf-8")
+          print(f"Актуально фото в портфолио: {len(webp_files)}")
+          EOF
+
+      - name: Commit and push changes
+        run: |
+          if [ -n "$(git status --porcelain assets/img/portfolio js/data.js)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A assets/img/portfolio js/data.js
+            git commit -m "chore: sync portfolio photos [skip ci]"
+            git push
+          else
+            echo "Нет изменений для коммита."
+          fi

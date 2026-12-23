@@ -707,13 +707,6 @@ main {
   margin-top: var(--space-lg);
 }
 
-.contact-group {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  max-width: 100%;
-}
-
 .contact-item {
   display: inline-flex;
   align-items: center;
@@ -748,53 +741,6 @@ main {
 .contact-item__icon--vk {
   width: 22px;
   height: 22px;
-}
-
-.copy-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--touch-target);
-  height: var(--touch-target);
-  flex-shrink: 0;
-  background-color: var(--color-surface-card-fallback);
-  background-color: var(--color-surface-contact);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-pill);
-  color: var(--color-ink);
-  box-shadow: var(--shadow-soft);
-}
-
-.copy-btn:hover {
-  border-color: var(--color-ink);
-  background-color: rgba(247, 234, 229, 0.96);
-}
-
-.copy-btn.is-copied {
-  color: var(--color-ink);
-  background-color: var(--color-blush-banner);
-  border-color: var(--color-ink);
-}
-
-.copy-btn svg {
-  width: 20px;
-  height: 20px;
-}
-
-.copy-status {
-  min-height: 1.25em;
-  margin: var(--space-xs) 0 0;
-  font-size: var(--text-body-sm);
-  font-weight: 500;
-  color: var(--color-ink);
-  opacity: 0;
-  transform: translateY(2px);
-  transition: opacity var(--ease-surface), transform var(--ease-surface);
-}
-
-.copy-status.is-visible {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .site-footer__meta {
@@ -1068,8 +1014,7 @@ main {
   .tactile,
   .portfolio-tile__img,
   .btn-secondary__icon,
-  .lightbox,
-  .copy-status {
+  .lightbox {
     transition: none;
   }
 

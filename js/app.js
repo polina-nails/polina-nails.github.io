@@ -492,54 +492,13 @@
   }
 
   /* ========================================================================
-     6. Contacts & Copy Phone Button (works on https and file://)
+     6. Contacts
      ======================================================================== */
-  let copyTimer = null;
-
-  function fallbackCopy(text) {
-    const textarea = document.createElement("textarea");
-    textarea.value = text;
-    textarea.setAttribute("readonly", "");
-    textarea.style.position = "fixed";
-    textarea.style.opacity = "0";
-    textarea.style.pointerEvents = "none";
-    document.body.appendChild(textarea);
-    textarea.select();
-    let ok = false;
-    try {
-      ok = document.execCommand("copy");
-    } catch (_err) {
-      ok = false;
-    }
-    document.body.removeChild(textarea);
-    return ok;
-  }
-
-  function showCopyFeedback(button, statusEl, message) {
-    if (statusEl) {
-      statusEl.textContent = message;
-      statusEl.classList.add("is-visible");
-    }
-    button.classList.add("is-copied");
-
-    if (copyTimer) {
-      clearTimeout(copyTimer);
-    }
-    copyTimer = setTimeout(() => {
-      button.classList.remove("is-copied");
-      if (statusEl) {
-        statusEl.classList.remove("is-visible");
-      }
-    }, 2200);
-  }
-
   function renderContacts() {
     const vkLink = document.getElementById("contact-vk");
     const vkLabel = document.getElementById("contact-vk-label");
     const phoneLink = document.getElementById("contact-phone");
     const phoneLabel = document.getElementById("contact-phone-label");
-    const copyBtn = document.getElementById("copy-phone-btn");
-    const copyStatus = document.getElementById("copy-status");
 
     if (vkLink && data.contacts?.vkUrl) {
       vkLink.setAttribute("href", data.contacts.vkUrl);
@@ -552,30 +511,6 @@
     }
     if (phoneLabel && data.contacts?.phoneDisplay) {
       phoneLabel.textContent = data.contacts.phoneDisplay;
-    }
-
-    if (copyBtn && data.contacts?.phoneRaw) {
-      copyBtn.addEventListener("click", async () => {
-        const value = data.contacts.phoneDisplay || data.contacts.phoneRaw;
-        let copied = false;
-
-        if (navigator.clipboard && window.isSecureContext) {
-          try {
-            await navigator.clipboard.writeText(value);
-            copied = true;
-          } catch (_err) {
-            copied = fallbackCopy(value);
-          }
-        } else {
-          copied = fallbackCopy(value);
-        }
-
-        showCopyFeedback(
-          copyBtn,
-          copyStatus,
-          copied ? "Номер скопирован" : value
-        );
-      });
     }
   }
 
